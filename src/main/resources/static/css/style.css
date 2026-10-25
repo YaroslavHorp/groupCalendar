@@ -2,19 +2,89 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f8f9fa;
     margin: 0;
-    padding: 20px;
+    padding: 10px;
 }
 
 h2 {
     color: #202124;
     text-align: center;
+    font-size: 22px;
+    margin: 10px 0;
 }
 
+/* Zmniejszony i bardziej zwarty kalendarz */
 #calendar {
-    max-width: 1100px;
-    margin: 20px auto;
+    max-width: 950px;
+    height: 85vh; /* Ograniczenie wysokości siatki */
+    margin: 0 auto;
     background: #ffffff;
-    padding: 20px;
+    padding: 10px;
     border-radius: 8px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
 }
+
+/* Styl dla strony logowania (wyśrodkowanie tylko na podstronie logowania) */
+.login-page-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f2f5;
+    margin: 0;
+}
+
+.login-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 280px;
+}
+
+.login-card h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #5f6368;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 6px 10px;
+    box-sizing: border-box;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 8px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background-color: #1557b0;
+}
+
+.alert-error, .alert-logout {
+    font-size: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.alert-error { color: #d93025; }
+.alert-logout { color: #188038; }

@@ -15,6 +15,11 @@ public class CalendarController {
         return "calendar";
     }
 
+    @GetMapping("/login")
+    public String loginPage() {
+        return "login";
+    }
+
     public List<EventDto> getEvents(){
         return Arrays.asList(
                 new EventDto(1L, "Spotkanie zespołowe", "2026-10-19T10:00:00", "2026-10-19T11:30:00"),
