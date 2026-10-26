@@ -1,0 +1,25 @@
+package com.example.groupCalendar.entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "events")
+@Getter @Setter
+public class Event {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String title;
+    private LocalDateTime start;
+    private LocalDateTime end;
+    private boolean allDay;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+}
