@@ -16,7 +16,10 @@ public class Event {
 
     private String title;
     private LocalDateTime start;
+
+    @Column(name = "\"end\"")
     private LocalDateTime end;
+
     private boolean allDay;
 
     @ManyToOne
