@@ -23,6 +23,10 @@ public class Event {
     private boolean allDay;
 
     @ManyToOne
+    @JoinColumn(name = "group_id", nullable = false)
+    private Group group;
+
+    @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
 }
