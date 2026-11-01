@@ -195,3 +195,41 @@ h2 {
     margin-bottom: 10px;
     text-align: center;
 }
+
+.app-container {
+    display: flex;
+    height: calc(100vh - 60px);
+}
+
+.sidebar {
+    width: 280px;
+    background: #1e1e1e;
+    border-right: 1px solid #333;
+    padding: 20px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.calendar-main {
+    flex: 1;
+    padding: 20px;
+    background: #121212;
+    overflow-y: auto;
+}
+
+.group-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    background: #252525;
+    border-radius: 4px;
+    color: #ccc;
+    text-decoration: none;
+    display: block;
+    border: 1px solid transparent;
+}
+
+.group-item.active {
+    border-color: #0d6efd;
+    background: #2a2a2a;
+    color: #fff;
+}

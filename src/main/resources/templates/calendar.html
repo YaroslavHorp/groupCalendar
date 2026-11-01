@@ -13,23 +13,108 @@
 <body>
 
 <div class="navbar">
-    <div class="navbar-brand">Mój Kalendarz</div>
+    <div class="navbar-brand">Group Calendar</div>
     <div class="navbar-right">
-        <!-- Wyświetlanie nazwy zalogowanego użytkownika (dzięki Spring Security i Thymeleaf) -->
-        <span class="user-info" th:text="${#authentication.principal.username}">Użytkownik</span>
-
-        <!-- Formularz wylogowania -->
-        <form th:action="@{/logout}" method="post" style="display: inline;">
-            <button type="submit" class="btn-logout">Wyloguj</button>
+        <span th:text="'Zalogowany: ' + ${user.username}" style="color: #aaa; margin-right: 15px; font-size: 14px;"></span>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" style="background:none; border:none; color:#ff6b6b; cursor:pointer; font-size:14px;">Wyloguj</button>
         </form>
     </div>
 </div>
 
-<h2 style="text-align: center;">Kalendarz </h2>
-<div id='calendar'></div>
+<div class="app-container">
+    <div class="sidebar">
+        <h3 style="color: #fff; margin-top: 0; font-size: 16px;">Twoje Grupy</h3>
 
-<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
-<script th:src="@{/js/calendar.js}"></script>
+        <div style="margin-bottom: 20px;">
+            <div th:if="${groups.empty}" style="color: #777; font-size: 13px;">Brak grup. Utwórz pierwszą poniżej:</div>
+
+            <a th:each="g : ${groups}"
+               th:href="@{/(groupId=${g.id})}"
+               th:text="${g.name}"
+               th:classappend="${selectedGroup != null and selectedGroup.id == g.id} ? 'active' : ''"
+               class="group-item">Nazwa grupy</a>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #333; margin: 15px 0;">
+
+        <h4 style="color: #bbb; font-size: 14px; margin-bottom: 10px;">Utwórz nową grupę</h4>
+        <form th:action="@{/groups/create}" method="post">
+            <div style="margin-bottom: 10px;">
+                <input type="text" name="name" required placeholder="Nazwa grupy" style="width: 100%; padding: 8px; background: #121212; border: 1px solid #444; color: #fff; border-radius: 4px; box-sizing: border-box;" />
+            </div>
+            <button type="submit" class="btn-submit" style="width: 100%; padding: 8px;">Dodaj grupę</button>
+        </form>
+    </div>
+
+    <div class="calendar-main">
+        <div th:if="${selectedGroup != null}">
+            <div id="calendar"></div>
+        </div>
+        <div th:if="${selectedGroup == null}" style="color: #aaa; text-align: center; margin-top: 50px;">
+            <h3>Wybierz lub utwórz grupę, aby wyświetlić kalendarz.</h3>
+        </div>
+    </div>
+</div>
+
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+
+<script th:inline="javascript">
+    var currentGroupId = /*[[${selectedGroup != null ? selectedGroup.id : null}]]*/ null;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+
+        if (!calendarEl || !currentGroupId) {
+            return;
+        }
+
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            locale: 'pl',
+            editable: true,
+            selectable: true,
+            events: '/api/events?groupId=' + currentGroupId,
+
+            select: function(info) {
+                var title = prompt('Wpisz tytuł nowego wydarzenia:');
+                if (title) {
+                    var eventData = {
+                        title: title,
+                        start: info.startStr,
+                        end: info.endStr,
+                        allDay: info.allDay
+                    };
+
+                    fetch('/api/events?groupId=' + currentGroupId, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(eventData)
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            calendar.addEvent({
+                                id: data.id,
+                                title: data.title,
+                                start: data.start,
+                                end: data.end,
+                                allDay: data.allDay
+                            });
+                        })
+                        .catch(error => console.error('Błąd:', error));
+                }
+                calendar.unselect();
+            }
+        });
+
+        calendar.render();
+    });
+</script>
 
 </body>
 </html>
