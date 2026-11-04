@@ -10,6 +10,6 @@ import java.util.Set;
 
 public interface EventRepository extends JpaRepository<Event, Long> {
     List<Event> findByUser(User user);
-    List<Event> findByGroupIdIn(Set<Group> groups);
+    List<Event> findByGroupIdIn(List<Long> groupIds);
     List<Event> findByGroupId(Long groupId);
 }

@@ -27,15 +27,22 @@
         <h3 style="color: #fff; margin-top: 0; font-size: 16px;">Twoje Grupy</h3>
 
         <div style="margin-bottom: 20px;">
-            <div th:if="${groups.empty}" style="color: #777; font-size: 13px;">Brak grup. Utwórz pierwszą poniżej:</div>
+            <a th:href="@{/(all=true)}"
+               th:classappend="${isAllEvents} ? 'active' : ''"
+               class="group-item" style="font-weight: bold; background: #22252a; border-color: #333;">
+                Wszystkie wydarzenia
+            </a>
+
+            <hr style="border: 0; border-top: 1px solid #333; margin: 10px 0;">
+
+            <div th:if="${groups.empty}" style="color: #777; font-size: 13px;">Brak grup.</div>
 
             <a th:each="g : ${groups}"
                th:href="@{/(groupId=${g.id})}"
                th:text="${g.name}"
-               th:classappend="${selectedGroup != null and selectedGroup.id == g.id} ? 'active' : ''"
+               th:classappend="${!isAllEvents and selectedGroup != null and selectedGroup.id == g.id} ? 'active' : ''"
                class="group-item">Nazwa grupy</a>
         </div>
-
         <hr style="border: 0; border-top: 1px solid #333; margin: 15px 0;">
 
         <h4 style="color: #bbb; font-size: 14px; margin-bottom: 10px;">Utwórz nową grupę</h4>
@@ -48,11 +55,12 @@
     </div>
 
     <div class="calendar-main">
-        <div th:if="${selectedGroup != null}">
+        <div th:if="${selectedGroup != null or isAllEvents}">
             <div id="calendar"></div>
         </div>
-        <div th:if="${selectedGroup == null}" style="color: #aaa; text-align: center; margin-top: 50px;">
-            <h3>Wybierz lub utwórz grupę, aby wyświetlić kalendarz.</h3>
+
+        <div th:if="${selectedGroup == null and !isAllEvents}" style="color: #aaa; text-align: center; margin-top: 50px;">
+            <h3>Wybierz lub utwórz grupę po lewej stronie, aby wyświetlić kalendarz.</h3>
         </div>
     </div>
 </div>
@@ -60,14 +68,15 @@
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
 
 <script th:inline="javascript">
+    var isAllEvents = /*[[${isAllEvents}]]*/ false;
     var currentGroupId = /*[[${selectedGroup != null ? selectedGroup.id : null}]]*/ null;
 
     document.addEventListener('DOMContentLoaded', function() {
         var calendarEl = document.getElementById('calendar');
+        if (!calendarEl) return;
 
-        if (!calendarEl || !currentGroupId) {
-            return;
-        }
+        // Wybór odpowiedniego endpointu w zależności od widoku
+        var eventsSource = isAllEvents ? '/api/events/all' : ('/api/events?groupId=' + currentGroupId);
 
         var calendar = new FullCalendar.Calendar(calendarEl, {
             initialView: 'dayGridMonth',
@@ -77,11 +86,17 @@
                 right: 'dayGridMonth,timeGridWeek,timeGridDay'
             },
             locale: 'pl',
-            editable: true,
-            selectable: true,
-            events: '/api/events?groupId=' + currentGroupId,
+            editable: !isAllEvents,
+            selectable: !isAllEvents,
+            events: eventsSource,
 
             select: function(info) {
+                if (isAllEvents) {
+                    alert('Wybierz konkretną grupę z menu po lewej stronie, aby dodać wydarzenie.');
+                    calendar.unselect();
+                    return;
+                }
+
                 var title = prompt('Wpisz tytuł nowego wydarzenia:');
                 if (title) {
                     var eventData = {

@@ -1,5 +1,6 @@
 package com.example.groupCalendar.controllers;
 
+import com.example.groupCalendar.entity.Group;
 import com.example.groupCalendar.entity.User;
 import com.example.groupCalendar.repositories.UserRepository;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -21,16 +22,25 @@ public class CalendarController {
     @GetMapping({"/", "/calendar"})
     public String calendarPage(Model model,
                                @AuthenticationPrincipal UserDetails userDetails,
-                               @RequestParam(required = false) Long groupId) {
+                               @RequestParam(required = false) Long groupId,
+                               @RequestParam(required = false, defaultValue = "false") boolean all) {
         User user = userRepository.findByUsername(userDetails.getUsername()).orElseThrow();
 
         model.addAttribute("user", user);
         model.addAttribute("groups", user.getGroups());
+        model.addAttribute("isAllEvents", all);
 
-        var selectedGroup = user.getGroups().stream()
-                .filter(g -> groupId == null || g.getId().equals(groupId))
-                .findFirst()
-                .orElse(null);
+        Group selectedGroup = null;
+        if (!all) {
+            if (groupId != null) {
+                selectedGroup = user.getGroups().stream()
+                        .filter(g -> g.getId().equals(groupId))
+                        .findFirst()
+                        .orElse(null);
+            } else if (!user.getGroups().isEmpty()) {
+                selectedGroup = user.getGroups().iterator().next();
+            }
+        }
 
         model.addAttribute("selectedGroup", selectedGroup);
         return "calendar";
