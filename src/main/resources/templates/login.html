@@ -10,6 +10,10 @@
 <div class="login-card">
     <h2>Zaloguj się</h2>
 
+    <div th:if="${param.registered}" class="alert-logout">
+        Rejestracja zakończona sukcesem! Możesz się zalogować.
+    </div>
+
     <div th:if="${param.error}" class="alert-error">
         Nieprawidłowa nazwa użytkownika lub hasło!
     </div>
@@ -30,6 +34,10 @@
         </div>
 
         <button type="submit" class="btn-submit">Wejdź</button>
+
+        <div style="text-align: center; margin-top: 15px;">
+            <a th:href="@{/register}" style="color: #8ab4f8; font-size: 13px; text-decoration: none;">Nie masz konta? Zarejestruj się</a>
+        </div>
     </form>
 </div>
 

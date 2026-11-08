@@ -1,109 +1,35 @@
+/* --- GLOBALNY CIEMNY MOTYW (BEZ NEONU) --- */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f8f9fa;
+    background-color: #121212;
+    color: #e0e0e0;
     margin: 0;
     padding: 10px;
 }
 
 h2 {
-    color: #202124;
+    color: #ffffff;
     text-align: center;
     font-size: 22px;
     margin: 10px 0;
 }
 
-/* Zmniejszony i bardziej zwarty kalendarz */
-#calendar {
-    max-width: 950px;
-    height: 85vh; /* Ograniczenie wysokości siatki */
-    margin: 0 auto;
-    background: #ffffff;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
-}
-
-/* Styl dla strony logowania (wyśrodkowanie tylko na podstronie logowania) */
-.login-page-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background-color: #f0f2f5;
-    margin: 0;
-}
-
-.login-card {
-    background: white;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    width: 280px;
-}
-
-.login-card h2 {
-    margin-bottom: 15px;
-    font-size: 20px;
-}
-
-.form-group {
-    margin-bottom: 12px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 4px;
-    font-size: 13px;
-    color: #5f6368;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 6px 10px;
-    box-sizing: border-box;
-    border: 1px solid #dadce0;
-    border-radius: 4px;
-    font-size: 14px;
-}
-
-.btn-submit {
-    width: 100%;
-    padding: 8px;
-    background-color: #1a73e8;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.btn-submit:hover {
-    background-color: #1557b0;
-}
-
-.alert-error, .alert-logout {
-    font-size: 12px;
-    margin-bottom: 10px;
-    text-align: center;
-}
-.alert-error { color: #d93025; }
-.alert-logout { color: #188038; }
-
+/* --- GÓRNY PASEK MENU --- */
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #ffffff;
-    padding: 10px 20px;
-    border-bottom: 1px solid #dadce0;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    background-color: #1e1e1e;
+    padding: 12px 20px;
+    border-bottom: 1px solid #333333;
     margin-bottom: 20px;
+    border-radius: 6px;
 }
 
 .navbar-brand {
     font-size: 18px;
     font-weight: 600;
-    color: #202124;
+    color: #ffffff;
 }
 
 .navbar-right {
@@ -114,15 +40,15 @@ h2 {
 
 .user-info {
     font-size: 14px;
-    color: #5f6368;
+    color: #aaaaaa;
     font-weight: 500;
 }
 
 .btn-logout {
-    background-color: #f1f3f4;
-    border: 1px solid #dadce0;
-    color: #3c4043;
-    padding: 6px 12px;
+    background-color: #2d2d2d;
+    border: 1px solid #444444;
+    color: #cccccc;
+    padding: 6px 14px;
     border-radius: 4px;
     font-size: 13px;
     cursor: pointer;
@@ -130,5 +56,142 @@ h2 {
 }
 
 .btn-logout:hover {
-    background-color: #e8eaed;
+    background-color: #3d3d3d;
+    color: #ffffff;
+}
+
+/* --- KALENDARZ (FullCalendar - Ciemny, elegancki styl) --- */
+#calendar {
+    max-width: 950px;
+    height: 85vh;
+    margin: 0 auto;
+    background: #1e1e1e;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333333;
+}
+
+/* Przyciski FullCalendar */
+#calendar .fc-button {
+    background-color: #2d2d2d !important;
+    border: 1px solid #444444 !important;
+    color: #e0e0e0 !important;
+    box-shadow: none !important;
+}
+
+#calendar .fc-button:hover {
+    background-color: #3d3d3d !important;
+    color: #ffffff !important;
+}
+
+#calendar .fc-button-active {
+    background-color: #1a73e8 !important;
+    border-color: #1a73e8 !important;
+    color: #ffffff !important;
+}
+
+/* Kolory tekstu i siatki w kalendarzu */
+#calendar .fc-toolbar-title,
+#calendar .fc-col-header-cell-cushion,
+#calendar .fc-daygrid-day-number {
+    color: #e0e0e0 !important;
+}
+
+#calendar .fc-theme-standard td,
+#calendar .fc-theme-standard th,
+#calendar .fc-scrollgrid {
+    border-color: #333333 !important;
+}
+
+#calendar .fc-daygrid-day:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Wydarzenia w kalendarzu */
+#calendar .fc-event {
+    background-color: #1a73e8 !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+/* --- STRONA LOGOWANIA --- */
+.login-page-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #121212;
+    margin: 0;
+}
+
+.login-card {
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #333333;
+    width: 280px;
+}
+
+.login-card h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #ffffff;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #aaaaaa;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    background-color: #2d2d2d;
+    border: 1px solid #444444;
+    color: #ffffff;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #1a73e8;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 10px;
+    background-color: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #1557b0;
+}
+
+.alert-error {
+    color: #f28b82;
+    font-size: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.alert-logout {
+    color: #81c995;
+    font-size: 12px;
+    margin-bottom: 10px;
+    text-align: center;
 }

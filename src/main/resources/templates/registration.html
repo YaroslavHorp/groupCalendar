@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rejestracja - Kalendarz</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body class="login-page-body">
+
+<div class="login-card">
+    <h2>Rejestracja</h2>
+
+    <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+    <form th:action="@{/register}" method="post" th:object="${user}">
+        <div class="form-group">
+            <label for="username">Nazwa użytkownika</label>
+            <input type="text" id="username" th:field="*{username}" required autofocus />
+        </div>
+
+        <div class="form-group">
+            <label for="password">Hasło</label>
+            <input type="password" id="password" th:field="*{password}" required />
+        </div>
+
+        <button type="submit" class="btn-submit">Zarejestruj się</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 15px;">
+        <a th:href="@{/login}" style="color: #8ab4f8; font-size: 13px; text-decoration: none;">Masz już konto? Zaloguj się</a>
+    </div>
+</div>
+
+</body>
+</html>
