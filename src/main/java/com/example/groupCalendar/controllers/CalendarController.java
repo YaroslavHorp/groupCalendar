@@ -2,21 +2,25 @@ package com.example.groupCalendar.controllers;
 
 import com.example.groupCalendar.entity.Group;
 import com.example.groupCalendar.entity.User;
+import com.example.groupCalendar.repositories.GroupRepository;
 import com.example.groupCalendar.repositories.UserRepository;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class CalendarController {
 
     private final UserRepository userRepository;
+    private final GroupRepository groupRepository;
 
-    public CalendarController(UserRepository userRepository) {
+    public CalendarController(UserRepository userRepository, GroupRepository groupRepository) {
         this.userRepository = userRepository;
+        this.groupRepository = groupRepository;
     }
 
     @GetMapping({"/", "/calendar"})
@@ -44,5 +48,20 @@ public class CalendarController {
 
         model.addAttribute("selectedGroup", selectedGroup);
         return "calendar";
+    }
+
+    @PostMapping("/groups")
+    public String createGroup(@RequestParam String name, @AuthenticationPrincipal UserDetails userDetails) {
+        User user = userRepository.findByUsername(userDetails.getUsername()).orElseThrow();
+
+        Group newGroup = new Group();
+        newGroup.setName(name);
+
+        newGroup.getUsers().add(user);
+        user.getGroups().add(newGroup);
+
+        groupRepository.save(newGroup);
+
+        return "redirect:/";
     }
 }

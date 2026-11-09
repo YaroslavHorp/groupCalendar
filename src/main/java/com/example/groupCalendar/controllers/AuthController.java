@@ -28,14 +28,14 @@ public class AuthController {
     @GetMapping("/register")
     public String registerPage(Model model) {
         model.addAttribute("user", new User());
-        return "register";
+        return "registration";
     }
 
     @PostMapping("/register")
     public String registerUser(@ModelAttribute User user, Model model) {
         if (userRepository.findByUsername(user.getUsername()).isPresent()) {
             model.addAttribute("error", "Użytkownik o takiej nazwie już istnieje!");
-            return "register";
+            return "registration";
         }
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));

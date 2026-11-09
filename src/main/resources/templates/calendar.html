@@ -43,14 +43,29 @@
                th:classappend="${!isAllEvents and selectedGroup != null and selectedGroup.id == g.id} ? 'active' : ''"
                class="group-item">Nazwa grupy</a>
         </div>
+
+
+        <div th:if="${selectedGroup != null and !isAllEvents}" style="margin-top: 25px; padding-top: 15px; border-top: 1px solid #333;">
+            <h4 style="color: #fff; margin: 0 0 10px 0; font-size: 14px;">
+                Dodaj członka do grupy: <span th:text="${selectedGroup.name}" style="color: #0d6efd;"></span>
+            </h4>
+
+            <div class="form-group" style="margin-bottom: 8px;">
+                <input type="text" id="memberUsername" placeholder="Nazwa użytkownika" style="width: 100%; box-sizing: border-box;">
+            </div>
+            <button type="button" onclick="addMemberToGroup()" class="btn-submit" style="background-color: #198754;">
+                + Dodaj użytkownika
+            </button>
+            <div id="memberAddMessage" style="font-size: 12px; margin-top: 6px;"></div>
+        </div>
         <hr style="border: 0; border-top: 1px solid #333; margin: 15px 0;">
 
         <h4 style="color: #bbb; font-size: 14px; margin-bottom: 10px;">Utwórz nową grupę</h4>
-        <form th:action="@{/groups/create}" method="post">
-            <div style="margin-bottom: 10px;">
-                <input type="text" name="name" required placeholder="Nazwa grupy" style="width: 100%; padding: 8px; background: #121212; border: 1px solid #444; color: #fff; border-radius: 4px; box-sizing: border-box;" />
+        <form th:action="@{/groups}" method="post">
+            <div class="form-group" style="margin-bottom: 8px;">
+                <input type="text" name="name" placeholder="Nazwa grupy" required style="width: 100%; box-sizing: border-box;" />
             </div>
-            <button type="submit" class="btn-submit" style="width: 100%; padding: 8px;">Dodaj grupę</button>
+            <button type="submit" class="btn-submit">Dodaj grupę</button>
         </form>
     </div>
 
@@ -129,6 +144,42 @@
 
         calendar.render();
     });
+
+    function addMemberToGroup() {
+        var usernameInput = document.getElementById('memberUsername');
+        var messageEl = document.getElementById('memberAddMessage');
+        var username = usernameInput.value;
+
+        if (!username || !currentGroupId) {
+            messageEl.style.color = '#f28b82';
+            messageEl.innerText = 'Wpisz nazwę użytkownika.';
+            return;
+        }
+
+        fetch('/api/groups/' + currentGroupId + '/members', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ username: username })
+        })
+            .then(async response => {
+                var data = await response.json();
+                if (response.ok) {
+                    messageEl.style.color = '#81c995';
+                    messageEl.innerText = data.message || 'Dodano użytkownika!';
+                    usernameInput.value = '';
+                } else {
+                    messageEl.style.color = '#f28b82';
+                    messageEl.innerText = typeof data === 'string' ? data : (data.message || 'Wystąpił błąd.');
+                }
+            })
+            .catch(error => {
+                console.error('Błąd:', error);
+                messageEl.style.color = '#f28b82';
+                messageEl.innerText = 'Błąd połączenia z serwerem.';
+            });
+    }
 </script>
 
 </body>

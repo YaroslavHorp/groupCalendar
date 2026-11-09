@@ -4,15 +4,13 @@ import com.example.groupCalendar.entity.Group;
 import com.example.groupCalendar.entity.User;
 import com.example.groupCalendar.repositories.GroupRepository;
 import com.example.groupCalendar.repositories.UserRepository;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-@Controller
-@RequestMapping("/groups")
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/groups")
 public class GroupController {
 
     private final GroupRepository groupRepository;
@@ -23,18 +21,33 @@ public class GroupController {
         this.userRepository = userRepository;
     }
 
-    @PostMapping("/create")
-    public String createGroup(@ModelAttribute Group group, @AuthenticationPrincipal UserDetails userDetails) {
-        User user = userRepository.findByUsername(userDetails.getUsername()).orElseThrow();
+    @PostMapping("/{groupId}/members")
+    public ResponseEntity<?> addUserToGroup(@PathVariable Long groupId, @RequestBody Map<String, String> payload) {
+        String username = payload.get("username");
+        if (username == null || username.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body("Nazwa użytkownika nie może być pusta.");
+        }
 
-        // Zapisz grupę i powiąż z aktualnym użytkownikiem
-        Group savedGroup = groupRepository.save(group);
-        savedGroup.getUsers().add(user);
-        user.getGroups().add(savedGroup);
+        Group group = groupRepository.findById(groupId)
+                .orElseThrow(() -> new RuntimeException("Nie znaleziono grupy."));
 
-        groupRepository.save(savedGroup);
+        User user = userRepository.findByUsername(username.trim())
+                .orElse(null);
+
+        if (user == null) {
+            return ResponseEntity.badRequest().body("Nie znaleziono użytkownika o podanej nazwie.");
+        }
+
+        if (group.getUsers().contains(user)) {
+            return ResponseEntity.badRequest().body("Użytkownik już należy do tej grupy.");
+        }
+
+        group.getUsers().add(user);
+        user.getGroups().add(group);
+
+        groupRepository.save(group);
         userRepository.save(user);
 
-        return "redirect:/?groupId=" + savedGroup.getId();
+        return ResponseEntity.ok().body(Map.of("message", "Dodano użytkownika do grupy!"));
     }
 }
